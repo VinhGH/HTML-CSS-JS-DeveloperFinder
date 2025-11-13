@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tiêu đề trang -->
+    <title>Developer Finder - Search Form</title>
+
+    <!-- File CSS tách riêng để dễ bảo trì -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ================= HEADER =================
+         Phần tiêu đề gồm logo + tên ứng dụng 
+    -->
+    <div class="header">
+        <div class="title-row">
+
+            <!-- Logo dạng icon SVG -->
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21 21H3V3h9V1H3a2 2 0 00-2 2v18a2 2 0 002 2h18a2 2 0 002-2v-9h-2v9z"></path>
+                </svg>
+            </div>
+
+            <!-- Tên ứng dụng -->
+            <h1 class="title">Developer Finder</h1>
+        </div>
+
+        <!-- Sub text mô tả -->
+        <p class="subtitle">Search for StackOverflow users by username</p>
+    </div>
+
+
+
+    <!-- ================= MAIN WRAPPER ================= -->
+    <div class="container">
+
+        <!-- ================= SEARCH BAR ================= -->
+        <div class="search-form">
+            <div id="search-group" class="search">
+
+                <!-- Ô nhập tên user -->
+                <input id="search-input" type="text" placeholder="Enter a StackOverflow username..."
+                    class="search-input" />
+
+                <!-- Nút thực hiện tìm kiếm -->
+                <button type="submit" id="button-search" class="search-button">
+                    Search
+                </button>
+            </div>
+        </div>
+
+
+
+        <!-- ================= KHU VỰC CHỨA KẾT QUẢ ================= -->
+        <div id="results">
+
+            <!-- Hộp báo lỗi API khi bị quota limit -->
+            <div id="error-box" class="error-box">
+                Something went wrong. Try again later.
+            </div>
+
+
+            <!-- Trạng thái trống (xuất hiện trước khi có tìm kiếm) -->
+            <div class="empty-state">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z">
+                        </path>
+                    </svg>
+                </div>
+
+                <h2 class="empty-title">Search for StackOverflow users to get started</h2>
+                <p class="empty-text">Enter a username to discover developer profiles and their stats</p>
+            </div>
+
+
+            <!-- Danh sách card user sẽ được render từ JS -->
+            <div id="result-section" class="list-card"></div>
+
+        </div>
+    </div>
+
+
+    <!-- File JS xử lý logic -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
